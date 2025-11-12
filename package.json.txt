@@ -1,0 +1,15 @@
+{
+  "name": "dollar-gold-api",
+  "version": "1.0.0",
+  "description": "API دريافت قيمت لحظه‌ای دلار و طلاي ۱۸ عيار ايران",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2",
+    "cors": "^2.8.5"
+  }
+}

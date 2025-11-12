@@ -1,0 +1,47 @@
+import express from "express";
+import fetch from "node-fetch";
+import cors from "cors";
+
+const app = express();
+app.use(cors());
+
+// گرفتن قیمت دلار از TGJU
+app.get("/dollar", async (req, res) => {
+  try {
+    const response = await fetch("https://api.tgju.org/v1/market/price");
+    const data = await response.json();
+    const dollar = data.data?.price_dollar_rl?.p;
+
+    res.json({
+      source: "tgju.org",
+      unit: "تومان",
+      price: dollar
+    });
+  } catch (error) {
+    res.status(500).json({ error: "خطا در دریافت قیمت دلار" });
+  }
+});
+
+// گرفتن قیمت طلا ۱۸ عیار
+app.get("/gold", async (req, res) => {
+  try {
+    const response = await fetch("https://api.tgju.org/v1/market/price");
+    const data = await response.json();
+    const gold18 = data.data?.geram18?.p;
+
+    res.json({
+      source: "tgju.org",
+      unit: "تومان",
+      price: gold18
+    });
+  } catch (error) {
+    res.status(500).json({ error: "خطا در دریافت قیمت طلا ۱۸" });
+  }
+});
+
+app.get("/", (req, res) => {
+  res.send("💰 API تحلیل دلار و طلا فعال است!");
+});
+
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
